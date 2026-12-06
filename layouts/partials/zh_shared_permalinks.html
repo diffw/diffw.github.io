@@ -1,0 +1,22 @@
+{{- /*
+  Returns the RelPermalinks that two or more zh-cn regular pages render to
+  (a pre-existing route collision; today only /blog/2011/10/简单/). The
+  result does not depend on the calling page, so call it with partialCached:
+    partialCached "zh_shared_permalinks.html" . "zh-shared-permalinks"
+  See hreflang_translations.html for how these URLs are treated.
+*/ -}}
+{{- $shared := slice -}}
+{{- range hugo.Sites -}}
+  {{- if eq .Language.Lang "zh-cn" -}}
+    {{- $counts := newScratch -}}
+    {{- range .RegularPages -}}
+      {{- $counts.Add .RelPermalink 1 -}}
+    {{- end -}}
+    {{- range $permalink, $count := $counts.Values -}}
+      {{- if ge $count 2 -}}
+        {{- $shared = $shared | append $permalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $shared -}}

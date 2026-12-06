@@ -3,6 +3,24 @@ defaultContentLanguage: zh-cn
 defaultContentLanguageInSubdir: false
 timeZone: America/Chicago
 enableRobotsTXT: true
+# ko/de/fr are fully configured but not published yet (stage 1 of the rollout).
+# Stage 3 removes this list to activate them; see tests/test_rendered_site.py.
+disableLanguages:
+  - ko
+  - de
+  - fr
+
+# Known pre-existing route collision: the zh posts "简单 - 2011-10-18" and
+# "简单 - 2011-10-24" both resolve to /blog/2011/10/简单/. Hugo used to write both
+# pages to that one file in a nondeterministic order. Keep the old route, but
+# write only the 2011-10-24 post there (the version production already serves);
+# the 2011-10-18 page keeps its permalink in lists/feeds but is not written.
+cascade:
+  - target:
+      path: "/posts/简单*2011-10-18"
+      lang: zh-cn
+    build:
+      render: link
 
 frontmatter:
   date:
@@ -36,6 +54,54 @@ languages:
       author:
         name: Diff
       description: Notes on faith, design, family and work.
+    permalinks:
+      page:
+        posts: /blog/:year/:month/:slug/
+      section:
+        posts: /blog/
+  ko:
+    languageCode: ko
+    languageName: 한국어
+    weight: 3
+    title: Diff의 나그네 일기
+    # Keep auto list/term titles as written (no English-style Title Case).
+    capitalizeListTitles: false
+    params:
+      author:
+        name: Diff
+      description: 신앙, 디자인, 가족, 일에 대한 생각을 기록합니다.
+    permalinks:
+      page:
+        posts: /blog/:year/:month/:slug/
+      section:
+        posts: /blog/
+  de:
+    languageCode: de
+    languageName: Deutsch
+    weight: 4
+    title: Diffs Pilgertagebuch
+    # Keep auto list/term titles as written (no English-style Title Case).
+    capitalizeListTitles: false
+    params:
+      author:
+        name: Diff
+      description: Gedanken über Glauben, Design, Familie und Arbeit.
+    permalinks:
+      page:
+        posts: /blog/:year/:month/:slug/
+      section:
+        posts: /blog/
+  fr:
+    languageCode: fr
+    languageName: Français
+    weight: 5
+    title: Carnet de pèlerin de Diff
+    # Keep auto list/term titles as written (no English-style Title Case).
+    capitalizeListTitles: false
+    params:
+      author:
+        name: Diff
+      description: Notes sur la foi, le design, la famille et le travail.
     permalinks:
       page:
         posts: /blog/:year/:month/:slug/

@@ -1,0 +1,45 @@
+nav_home: 홈
+nav_blog: 블로그
+nav_projects: 프로젝트
+nav_now: 지금
+nav_about: 소개
+nav_links: 링크
+
+back: 돌아가기
+prev_post: 이전 글
+next_post: 다음 글
+
+home_recent_posts: 최근 글
+home_all_posts: 전체 글
+home_about_me: 저에 대해
+home_my_projects: 제 프로젝트
+home_all_projects: 전체 프로젝트
+
+# Parameterized: count, year_end
+posts_count:
+  other: "글 {{ .count }}편 · 2007 – {{ .year }}"
+
+# Parameterized: count
+tag_count:
+  other: "글 {{ .count }}편"
+
+# Theme toggle aria-label
+theme_toggle: 테마 전환
+
+# Language switcher
+switch_language: 언어 선택
+
+# Date formats (Hugo Go time layout)
+date_format_long: "2006년 1월 2일"
+
+# Homepage intro paragraph
+home_intro: "1980년대에 태어났습니다. 그리스도인이자 디자이너이고, 세 아이의 아빠입니다. 중국 최초의 모바일 인터넷 디자이너 중 한 명으로, LAIX의 7번째 직원으로서 창업부터 뉴욕증권거래소 상장까지 전 과정을 함께했습니다. 지금은 미국 텍사스주 댈러스에 살고 있습니다. 이곳에 신앙, 디자인, 가족, 일에 대한 생각을 기록합니다. 오랫동안 중국어로 써 온 글을 이어 가는 공간이기도 합니다."
+
+# 404 page, used when a visitor hits a missing URL under this language's prefix
+not_found_title: 페이지를 찾을 수 없습니다
+not_found_body: 이 주소에는 게시된 페이지가 없습니다. 홈으로 돌아가거나 블로그 글을 계속 읽어 보세요.
+
+# Titles of auto-generated list pages (no _index.md): blog archive and taxonomies
+list_title_posts: 전체 글
+list_title_tags: 태그
+list_title_categories: 카테고리

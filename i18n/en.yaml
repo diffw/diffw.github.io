@@ -33,3 +33,15 @@ switch_language: 中文
 
 # Date formats (Hugo Go time layout)
 date_format_long: "January 2, 2006"
+
+# Homepage intro paragraph
+home_intro: "Born in the 80s. A Christian, designer, and father of three. Among China's earliest mobile-internet designers; was employee #7 at LAIX through its founding to NYSE IPO. Now living in Dallas, Texas. Notes here on faith, design, family and work — a continuation of years of writing in Chinese."
+
+# 404 page, used when a visitor hits a missing URL under this language's prefix
+not_found_title: Page not found
+not_found_body: This URL does not map to a published page. You can go home or keep reading the blog.
+
+# Titles of auto-generated list pages (no _index.md): blog archive and taxonomies
+list_title_posts: Posts
+list_title_tags: Tags
+list_title_categories: Categories
