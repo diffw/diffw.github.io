@@ -1,7 +1,7 @@
 {{ define "main" }}
   {{ $pages := .Pages.ByDate.Reverse }}
   {{ partial "page_head.html" (dict
-    "title" .Title
+    "title" (partial "list_title.html" .)
     "sub" (i18n "posts_count" (dict "count" (len $pages) "year" now.Year))
   ) }}
 

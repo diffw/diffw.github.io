@@ -4,15 +4,24 @@
   intro:
     zh-cn: 把刷 X，变成学英语。
     en: Learn English on X
+    ko: X를 보면서 영어를 배우세요.
+    de: Englisch lernen auf X.
+    fr: Apprenez l’anglais sur X.
 - name: VibeCap - Screenshot for AI
   url: https://vibecap.dev/
   icon: /images/projects/vibecap.png
   intro:
     zh-cn: 截图、标注，然后直接粘贴到 AI。
     en: Capture, annotate, and paste to AI.
+    ko: 캡처하고, 표시하고, AI에 바로 붙여 넣으세요.
+    de: Aufnehmen, markieren und direkt in die KI einfügen.
+    fr: Capturez, annotez, puis collez directement dans l’IA.
 - name: Bible 2460 - Verse Clock
   url: https://bible2460.com/
   icon: /images/projects/bible-2460.jpg
   intro:
     zh-cn: 每一分钟，都有一句经文。
     en: Scripture every minute.
+    ko: 매분 한 구절의 말씀.
+    de: Jede Minute ein Bibelvers.
+    fr: Un verset biblique à chaque minute.

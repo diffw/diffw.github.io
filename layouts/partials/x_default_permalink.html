@@ -1,0 +1,26 @@
+{{- /*
+  Returns the x-default hreflang target for the current page's translation
+  cluster. Used by baseof.html (<head>) and sitemap.xml so both stay in sync.
+
+  Policy (unchanged for zh/en pages):
+    1. the English translation, when one exists;
+    2. otherwise the page itself.
+  Refinement for ko/de/fr pages only: when a ko/de/fr page has no English
+  translation, point x-default at its zh-cn version (if that version is
+  advertised, see hreflang_translations.html), so every page of a cluster
+  declares the same x-default. On zh/en pages this fallback never changes
+  the result (zh pages fall back to themselves, en pages are English).
+*/ -}}
+{{- $xDefault := .Permalink -}}
+{{- $en := "" -}}
+{{- $zh := "" -}}
+{{- range partial "hreflang_translations.html" . -}}
+  {{- if eq .Language.Lang "en" -}}{{- $en = .Permalink -}}{{- end -}}
+  {{- if eq .Language.Lang "zh-cn" -}}{{- $zh = .Permalink -}}{{- end -}}
+{{- end -}}
+{{- if $en -}}
+  {{- $xDefault = $en -}}
+{{- else if and $zh (not (in (slice "zh-cn" "en") .Language.Lang)) -}}
+  {{- $xDefault = $zh -}}
+{{- end -}}
+{{- return $xDefault -}}

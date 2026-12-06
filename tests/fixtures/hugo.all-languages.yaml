@@ -1,0 +1,2 @@
+# Test-only override: activates every configured language (stage-3 state).
+disableLanguages: []

@@ -1,0 +1,47 @@
+nav_home: Accueil
+nav_blog: Blog
+nav_projects: Projets
+nav_now: Maintenant
+nav_about: À propos
+nav_links: Liens
+
+back: Retour
+prev_post: Article précédent
+next_post: Article suivant
+
+home_recent_posts: Articles récents
+home_all_posts: Tous les articles
+home_about_me: À propos de moi
+home_my_projects: Mes projets
+home_all_projects: Tous les projets
+
+# Parameterized: count, year_end
+posts_count:
+  one: "{{ .count }} article · 2007 – {{ .year }}"
+  other: "{{ .count }} articles · 2007 – {{ .year }}"
+
+# Parameterized: count
+tag_count:
+  one: "{{ .count }} article"
+  other: "{{ .count }} articles"
+
+# Theme toggle aria-label
+theme_toggle: Changer de thème
+
+# Language switcher
+switch_language: Choisir la langue
+
+# Date formats (Hugo Go time layout; month names are localized by time.Format)
+date_format_long: "2 January 2006"
+
+# Homepage intro paragraph
+home_intro: "Né dans les années 80, je suis chrétien, designer et père de trois enfants. J’ai été l’un des premiers designers de l’Internet mobile en Chine et, en tant qu’employé n° 7 de LAIX, j’ai vécu toute l’aventure, de sa création jusqu’à son introduction à la Bourse de New York. Je vis aujourd’hui à Dallas, au Texas. J’écris ici sur la foi, le design, la famille et le travail — dans le prolongement de longues années d’écriture en chinois."
+
+# 404 page, used when a visitor hits a missing URL under this language's prefix
+not_found_title: Page introuvable
+not_found_body: Cette adresse ne correspond à aucune page publiée. Vous pouvez revenir à l’accueil ou continuer à lire le blog.
+
+# Titles of auto-generated list pages (no _index.md): blog archive and taxonomies
+list_title_posts: Articles
+list_title_tags: Étiquettes
+list_title_categories: Catégories

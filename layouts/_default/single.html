@@ -8,7 +8,8 @@
     <article class="article">
       <header class="article-header">
         <div class="meta">
-          <span>{{ .Date.Format $dateFormat }}</span>
+          {{/* time.Format (unlike .Date.Format) localizes month names, e.g. "28. Mai 2020" / "28 mai 2020". */}}
+          <span>{{ time.Format $dateFormat .Date }}</span>
           {{ with .Params.tags }}
             <span>&middot;</span>
             <span>{{ delimit . ", " }}</span>

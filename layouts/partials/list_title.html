@@ -1,0 +1,22 @@
+{{- /*
+  Display title of a page. Section and taxonomy list pages that have no
+  _index.md get an automatic English title from Hugo ("Posts", "Tags",
+  "Categories"); for those, use the i18n key list_title_<section|taxonomy>
+  when it exists. zh/en values equal Hugo's automatic titles, so their output
+  is unchanged; ko/de/fr get translated titles. Everything else: .Title.
+*/ -}}
+{{- $title := .Title -}}
+{{- if not .File -}}
+  {{- $key := "" -}}
+  {{- if eq .Kind "section" -}}
+    {{- $key = printf "list_title_%s" .Section -}}
+  {{- else if eq .Kind "taxonomy" -}}
+    {{- $key = printf "list_title_%s" .Data.Plural -}}
+  {{- end -}}
+  {{- with $key -}}
+    {{- with i18n . -}}
+      {{- $title = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

@@ -1,0 +1,35 @@
+{{- /*
+  Returns the translations of the current page (itself included, ordered by
+  language weight) that may be advertised as hreflang alternates, in the
+  language switcher and in the sitemap. This is .AllTranslations with one
+  known exception:
+
+  Known exception: a zh-cn URL shared by two zh-cn posts (see
+  zh_shared_permalinks.html, today only /blog/2011/10/简单/) cannot say which
+  article it shows, so
+    - ko/de/fr pages do not list such a zh-cn URL (their 中文 switcher entry
+      falls back to the zh home instead);
+    - the zh-cn page at such a URL does not list ko/de/fr pages, so it stays
+      exactly as it rendered before ko/de/fr existed.
+  en pages are left unchanged (they still list the shared zh-cn URL).
+*/ -}}
+{{- $shared := partialCached "zh_shared_permalinks.html" . "zh-shared-permalinks" -}}
+{{- $newLangs := slice "ko" "de" "fr" -}}
+{{- $lang := .Language.Lang -}}
+{{- $selfIsSharedZh := and (eq $lang "zh-cn") (in $shared .RelPermalink) -}}
+{{- $selfIsNewLang := in $newLangs $lang -}}
+{{- $out := slice -}}
+{{- range .AllTranslations -}}
+  {{- $tLang := .Language.Lang -}}
+  {{- $skip := false -}}
+  {{- if and $selfIsSharedZh (in $newLangs $tLang) -}}
+    {{- $skip = true -}}
+  {{- end -}}
+  {{- if and $selfIsNewLang (eq $tLang "zh-cn") (in $shared .RelPermalink) -}}
+    {{- $skip = true -}}
+  {{- end -}}
+  {{- if not $skip -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

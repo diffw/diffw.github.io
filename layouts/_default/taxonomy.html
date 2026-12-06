@@ -1,6 +1,6 @@
 {{ define "main" }}
   <section class="block">
-    <h1 class="h1" style="margin-bottom: 8px;">{{ .Title }}</h1>
+    <h1 class="h1" style="margin-bottom: 8px;">{{ partial "list_title.html" . }}</h1>
   </section>
   <section style="padding-bottom: 48px;">
     {{ range .Pages.ByDate.Reverse }}

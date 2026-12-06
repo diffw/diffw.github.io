@@ -31,3 +31,16 @@ switch_language: English
 
 # Date formats (Hugo Go time layout)
 date_format_long: "2006年1月2日"
+
+# Homepage intro paragraph
+home_intro: "80后，基督徒，设计师，三个孩子的爸爸。中国最早一批移动互联网设计师，曾作为第 7 号员工完整参与流利说从创业到纽交所 IPO 全过程。现居美国德州达拉斯。这里记录信仰、设计、家庭与工作中的思考，也是过去多年中文写作的延续。"
+
+# 404 page (the root 404.html keeps its bilingual zh/en heading; these keep the key set complete)
+not_found_title: 页面不存在
+not_found_body: 这个地址没有对应的页面。你可以回到首页，或者继续查看博客文章。
+
+# Titles of auto-generated list pages (no _index.md). zh keeps the current
+# English auto titles so existing output is unchanged.
+list_title_posts: Posts
+list_title_tags: Tags
+list_title_categories: Categories

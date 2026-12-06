@@ -8,7 +8,11 @@
     </div>
     <div class="not-found-actions">
       <a class="module-link" id="not-found-home" href="{{ "" | relLangURL }}">首页 / Home &rarr;</a>
-      <a class="module-link" id="not-found-blog" href="{{ "blog/" | relLangURL }}">博客 / Blog &rarr;</a>
+      {{/* Only link to the blog when this language has one (an enabled language
+           without synced posts must not link to a missing page). */}}
+      {{ with site.GetPage "/posts" }}
+      <a class="module-link" id="not-found-blog" href="{{ .RelPermalink }}">博客 / Blog &rarr;</a>
+      {{ end }}
     </div>
   </section>
 
@@ -139,4 +143,125 @@
       } catch (e) {}
     })();
   </script>
+
+  {{/* ko/de/fr: GitHub Pages serves the root /404.html for every missing URL,
+       so localize it in the browser for /ko/, /de/ and /fr/ URLs. The script
+       above (zh/en, incl. analytics) is left untouched; this block is only
+       rendered when at least one language besides zh-cn/en is enabled, so
+       with ko/de/fr disabled the 404 output is unchanged.
+       Data per language comes from that language's site and i18n file; links
+       only point at pages that exist there (missing targets hide the link). */}}
+  {{ $navSpec := slice
+    (dict "path" "/" "key" "nav_home")
+    (dict "path" "/posts" "key" "nav_blog")
+    (dict "path" "/projects" "key" "nav_projects")
+    (dict "path" "/now" "key" "nav_now")
+    (dict "path" "/about" "key" "nav_about")
+    (dict "path" "/links" "key" "nav_links")
+  }}
+  {{ $notFoundLangs := dict }}
+  {{ range $targetSite := hugo.Sites }}
+    {{ $lang := $targetSite.Language.Lang }}
+    {{ if not (in (slice "zh-cn" "en") $lang) }}
+      {{ $t := dict }}
+      {{ $i18nFile := printf "i18n/%s.yaml" $lang }}
+      {{ if fileExists $i18nFile }}
+        {{ $t = resources.FromString (printf "_404-i18n/%s.yaml" $lang) (readFile $i18nFile) | transform.Unmarshal }}
+      {{ end }}
+      {{ $nav := slice }}
+      {{ range $spec := $navSpec }}
+        {{ $fromPage := site.GetPage $spec.path }}
+        {{ $toPage := $targetSite.GetPage $spec.path }}
+        {{ if $fromPage }}
+          {{ $to := "" }}
+          {{ if $toPage }}{{ $to = $toPage.RelPermalink }}{{ end }}
+          {{ $nav = $nav | append (dict "from" $fromPage.RelPermalink "to" $to "label" (index $t $spec.key | default "")) }}
+        {{ end }}
+      {{ end }}
+      {{ $blog := "" }}
+      {{ with $targetSite.GetPage "/posts" }}{{ $blog = .RelPermalink }}{{ end }}
+      {{ $notFoundLangs = merge $notFoundLangs (dict $lang (dict
+        "home" $targetSite.Home.RelPermalink
+        "blog" $blog
+        "htmlLang" ($targetSite.Language.LanguageCode | default $lang)
+        "title" (index $t "not_found_title" | default "")
+        "docTitle" (printf "%s | %s" (index $t "not_found_title" | default "404") $targetSite.Title)
+        "body" (index $t "not_found_body" | default "")
+        "homeLabel" (index $t "nav_home" | default "")
+        "blogLabel" (index $t "nav_blog" | default "")
+        "nav" $nav
+      )) }}
+    {{ end }}
+  {{ end }}
+  {{ with $notFoundLangs }}
+  <script>
+    (function() {
+      try {
+        var path = window.location.pathname || '/';
+        var pageLang = {{ site.Language.Lang }};
+        var notFoundLangs = {{ . | jsonify | safeJS }};
+        var target = null;
+        Object.keys(notFoundLangs).forEach(function(lang) {
+          var langHome = notFoundLangs[lang].home;
+          if (lang !== pageLang && (path === langHome.replace(/\/$/, '') || path.indexOf(langHome) === 0)) {
+            target = notFoundLangs[lang];
+          }
+        });
+        if (!target) return;
+
+        function localizeNotFoundPage() {
+          document.documentElement.setAttribute('lang', target.htmlLang);
+          // Same font choice as the ko/de/fr pages (Latin-first stack; Korean keeps words together).
+          document.body.style.fontFamily = 'var(--ff-sans)';
+          if (target.htmlLang === 'ko') document.body.style.wordBreak = 'keep-all';
+          if (target.docTitle) document.title = target.docTitle;
+          var title = document.querySelector('.not-found h1');
+          if (title && target.title) title.textContent = target.title;
+          var copy = document.querySelector('.not-found-copy');
+          if (copy && target.body) {
+            var paragraph = document.createElement('p');
+            paragraph.textContent = target.body;
+            copy.innerHTML = '';
+            copy.appendChild(paragraph);
+          }
+
+          var homeLink = document.getElementById('not-found-home');
+          if (homeLink) {
+            homeLink.setAttribute('href', target.home);
+            homeLink.textContent = target.homeLabel + ' →';
+          }
+          var blogLink = document.getElementById('not-found-blog');
+          if (blogLink) {
+            if (target.blog) {
+              blogLink.setAttribute('href', target.blog);
+              blogLink.textContent = target.blogLabel + ' →';
+            } else {
+              blogLink.parentNode.removeChild(blogLink);
+            }
+          }
+
+          var brand = document.querySelector('.brand');
+          if (brand) brand.setAttribute('href', target.home);
+
+          target.nav.forEach(function(item) {
+            var link = document.querySelector('.side-nav a[href="' + item.from + '"]');
+            if (!link) return;
+            if (!item.to) {
+              link.parentNode.removeChild(link);
+              return;
+            }
+            link.setAttribute('href', item.to);
+            link.textContent = item.label;
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', localizeNotFoundPage);
+        } else {
+          localizeNotFoundPage();
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {{ end }}
 {{ end }}

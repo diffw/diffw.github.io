@@ -10,7 +10,7 @@
       {{ if $isPost }}
         {{ $pageTitle = .Title }}
       {{ else }}
-        {{ $pageTitle = printf "%s | %s" .Title site.Title }}
+        {{ $pageTitle = printf "%s | %s" (partial "list_title.html" .) site.Title }}
       {{ end }}
     {{ end }}
     {{ with .Params.seo_title }}
@@ -39,14 +39,14 @@
     {{ if gt .Lastmod.Unix 0 }}
       {{ $modifiedISO = .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}
     {{ end }}
-    {{ $isEn := eq site.Language.Lang "en" }}
-    {{ $ogLocale := cond $isEn "en_US" "zh_CN" }}
-    {{ $schemaLang := cond $isEn "en" "zh-CN" }}
-    {{ $xDefault := .Permalink }}
+    {{ $ogLocales := dict "zh-cn" "zh_CN" "en" "en_US" "ko" "ko_KR" "de" "de_DE" "fr" "fr_FR" }}
+    {{ $ogLocale := index $ogLocales site.Language.Lang | default "zh_CN" }}
+    {{ $schemaLang := site.Language.LanguageCode | default site.Language.Lang }}
+    {{ $alternates := partial "hreflang_translations.html" . }}
+    {{ $xDefault := partial "x_default_permalink.html" . }}
     {{ $autoRedirectEnHref := "" }}
     {{ range .AllTranslations }}
       {{ if eq .Language.Lang "en" }}
-        {{ $xDefault = .Permalink }}
         {{ $autoRedirectEnHref = .RelPermalink }}
       {{ end }}
     {{ end }}
@@ -71,7 +71,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{{ $pageTitle }}">
     <meta name="twitter:description" content="{{ $description }}">
-    {{ range .AllTranslations }}
+    {{ range $alternates }}
       <link rel="alternate" hreflang="{{ .Language.LanguageCode | default .Language.Lang }}" href="{{ .Permalink }}">
     {{ end }}
     <link rel="alternate" hreflang="x-default" href="{{ $xDefault }}">
@@ -148,6 +148,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ $cssVersion }}">
+    {{ if in (slice "ko" "de" "fr") site.Language.Lang }}
+    {{/* site.css only distinguishes zh (CJK-first fonts) from en (Latin-first).
+         ko/de/fr use the Latin-first stack like English; Korean also keeps
+         words together when wrapping. Inline so zh/en output stays unchanged. */}}
+    <style>
+      body { font-family: var(--ff-sans); }
+      {{ if eq site.Language.Lang "ko" }}body { word-break: keep-all; }{{ end }}
+    </style>
+    {{ end }}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRGQE6EWMX"></script>
     <script>
@@ -164,6 +173,11 @@
         }
       })();
     </script>
+    {{/* The zh -> en auto-redirect below decides "am I on the Chinese side?" by
+         checking for an /en/ prefix, so on /ko/, /de/ and /fr/ pages it would
+         wrongly send non-Chinese browsers to English. Only emit it on zh-cn and
+         en pages; ko/de/fr pages never auto-redirect. */}}
+    {{ if in (slice "zh-cn" "en") site.Language.Lang }}
     <script>
       // Browser-language-based auto-redirect for first-time visitors.
       // Honors a 'lang-pref' cookie once set (by either auto-redirect or user click).
@@ -173,6 +187,23 @@
           var search = window.location.search || '';
           var hash = window.location.hash || '';
           var isEnPath = path === '/en' || path.indexOf('/en/') === 0;
+          {{- /* The root /404.html (a zh page) is also served for missing ko/de/fr
+               URLs; never send those visitors to English. Emitted only on the 404
+               page and only while ko/de/fr are enabled, so zh/en pages are unchanged. */}}
+          {{- if eq .Kind "404" }}
+            {{- $otherLangHomes := slice }}
+            {{- range hugo.Sites }}
+              {{- if not (in (slice "zh-cn" "en") .Language.Lang) }}
+                {{- $otherLangHomes = $otherLangHomes | append .Home.RelPermalink }}
+              {{- end }}
+            {{- end }}
+            {{- with $otherLangHomes }}
+          var otherLangHomes = {{ . | jsonify | safeJS }};
+          for (var i = 0; i < otherLangHomes.length; i++) {
+            if (path === otherLangHomes[i].replace(/\/$/, '') || path.indexOf(otherLangHomes[i]) === 0) return;
+          }
+            {{- end }}
+          {{- end }}
           var enTarget = {{ $autoRedirectEnHref | jsonify | safeJS }};
           var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
           var prefersZh = nav.indexOf('zh') === 0;
@@ -236,23 +267,42 @@
         } catch (e) { /* fail-open: render the current page */ }
       })();
     </script>
+    {{ end }}
   </head>
   <body>
     {{ $permalink := .Permalink }}
     {{ $section := .Section }}
     {{ $currentLang := site.Language.Lang }}
-    {{/* Compute hrefs for both languages so the switcher menu can show
-         the matching translation when one exists, falling back to the
-         language home when not. */}}
-    {{ $zhHref := "" }}
-    {{ $enHref := "" }}
-    {{ if eq $currentLang "zh-cn" }}{{ $zhHref = .RelPermalink }}{{ else }}{{ $enHref = .RelPermalink }}{{ end }}
-    {{ range .Translations }}
-      {{ if eq .Language.Lang "zh-cn" }}{{ $zhHref = .RelPermalink }}{{ end }}
-      {{ if eq .Language.Lang "en" }}{{ $enHref = .RelPermalink }}{{ end }}
+    {{/* Compute an href for every language so the switcher menu can show
+         the matching translation when one exists, falling back to that
+         language's home page (which Hugo always renders) when not.
+         Translations come from hreflang_translations.html, so the switcher
+         and the hreflang links always agree (including the known exception
+         for zh-cn URLs shared by two posts: there the zh page keeps only its
+         中文/English entries, and ko/de/fr pages send 中文 to the zh home). */}}
+    {{ $page := . }}
+    {{ $isSharedZhPage := and (eq $currentLang "zh-cn") (in (partialCached "zh_shared_permalinks.html" . "zh-shared-permalinks") .RelPermalink) }}
+    {{ $langLinks := slice }}
+    {{ range hugo.Sites }}
+      {{ $lang := .Language.Lang }}
+      {{ $href := .Home.RelPermalink }}
+      {{ if eq $lang $currentLang }}
+        {{ $href = $page.RelPermalink }}
+      {{ else }}
+        {{ range $alternates }}
+          {{ if eq .Language.Lang $lang }}{{ $href = .RelPermalink }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ if not (and $isSharedZhPage (in (slice "ko" "de" "fr") $lang)) }}
+      {{ $langLinks = $langLinks | append (dict
+        "lang" $lang
+        "href" $href
+        "hreflang" (.Language.LanguageCode | default $lang)
+        "pref" (cond (eq $lang "zh-cn") "zh" $lang)
+        "label" .Language.LanguageName
+      ) }}
+      {{ end }}
     {{ end }}
-    {{ if not $zhHref }}{{ $zhHref = "/" }}{{ end }}
-    {{ if not $enHref }}{{ $enHref = "/en/" }}{{ end }}
     <div class="shell">
       <main class="content fade-in">
         {{ block "main" . }}{{ end }}
@@ -267,18 +317,19 @@
         </a>
 
         <nav class="side-nav">
+          {{/* Each entry is shown only when that page exists in the current
+               language, so an enabled language whose pages have not been
+               synced (yet) never links to a 404. zh/en have all pages. */}}
           {{ $home := "" | relLangURL }}
-          {{ $blog := "blog/" | relLangURL }}
-          {{ $projects := "projects/" | relLangURL }}
-          {{ $now := "now/" | relLangURL }}
-          {{ $about := "about/" | relLangURL }}
-          {{ $links := "links/" | relLangURL }}
           <a class="{{ if .IsHome }}is-active{{ end }}" href="{{ $home }}">{{ i18n "nav_home" }}</a>
-          <a class="{{ if eq $section "posts" }}is-active{{ end }}" href="{{ $blog }}">{{ i18n "nav_blog" }}</a>
-          <a class="{{ if eq .RelPermalink $projects }}is-active{{ end }}" href="{{ $projects }}">{{ i18n "nav_projects" }}</a>
-          <a class="{{ if eq .RelPermalink $now }}is-active{{ end }}" href="{{ $now }}">{{ i18n "nav_now" }}</a>
-          <a class="{{ if eq .RelPermalink $about }}is-active{{ end }}" href="{{ $about }}">{{ i18n "nav_about" }}</a>
-          <a class="{{ if eq .RelPermalink $links }}is-active{{ end }}" href="{{ $links }}">{{ i18n "nav_links" }}</a>
+          {{ with site.GetPage "/posts" }}
+          <a class="{{ if eq $section "posts" }}is-active{{ end }}" href="{{ .RelPermalink }}">{{ i18n "nav_blog" }}</a>
+          {{ end }}
+          {{ range $item := slice (slice "/projects" "nav_projects") (slice "/now" "nav_now") (slice "/about" "nav_about") (slice "/links" "nav_links") }}
+            {{ with site.GetPage (index $item 0) }}
+          <a class="{{ if eq $page.RelPermalink .RelPermalink }}is-active{{ end }}" href="{{ .RelPermalink }}">{{ i18n (index $item 1) }}</a>
+            {{ end }}
+          {{ end }}
         </nav>
 
         <div class="side-util">
@@ -300,8 +351,9 @@
               </svg>
             </button>
             <div class="lang-menu" id="lang-menu" role="menu" hidden>
-              <a href="{{ $zhHref }}" class="lang-item{{ if eq $currentLang "zh-cn" }} is-current{{ end }}" hreflang="zh-CN" onclick="setLangPref('zh')" role="menuitem">中文{{ if eq $currentLang "zh-cn" }}<span class="check" aria-hidden="true">✓</span>{{ end }}</a>
-              <a href="{{ $enHref }}" class="lang-item{{ if eq $currentLang "en" }} is-current{{ end }}" hreflang="en" onclick="setLangPref('en')" role="menuitem">English{{ if eq $currentLang "en" }}<span class="check" aria-hidden="true">✓</span>{{ end }}</a>
+              {{ range $langLinks }}
+              <a href="{{ .href }}" class="lang-item{{ if eq .lang $currentLang }} is-current{{ end }}" hreflang="{{ .hreflang }}" onclick="setLangPref('{{ .pref }}')" role="menuitem">{{ .label }}{{ if eq .lang $currentLang }}<span class="check" aria-hidden="true">✓</span>{{ end }}</a>
+              {{ end }}
             </div>
           </div>
         </div>
