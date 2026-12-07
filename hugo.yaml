@@ -3,12 +3,6 @@ defaultContentLanguage: zh-cn
 defaultContentLanguageInSubdir: false
 timeZone: America/Chicago
 enableRobotsTXT: true
-# ko/de/fr are fully configured but not published yet (stage 1 of the rollout).
-# Stage 3 removes this list to activate them; see tests/test_rendered_site.py.
-disableLanguages:
-  - ko
-  - de
-  - fr
 
 # Known pre-existing route collision: the zh posts "简单 - 2011-10-18" and
 # "简单 - 2011-10-24" both resolve to /blog/2011/10/简单/. Hugo used to write both
