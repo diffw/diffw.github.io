@@ -1,0 +1,27 @@
+---
+title: "Ein-Personen-Unternehmen in der Praxis & ein Indie-Entwickler, der nichts von Entwicklung versteht – Woche 6"
+date: 2026-05-08T10:05:00-06:00
+draft: false
+tags:
+  - OPC
+slug: one-person-company-non-developer-week-6
+source_hash: a4d4eb6735e923ac269edbaa56e875daaa676f7d68e5f47a136b922596042ecd
+translated_from: zh-cn
+review_status: needs-human-review
+---
+#
+MRR-Ziel: $1000.00  Einnahmen diese Woche: $0
+
+Was ich diese Woche geschafft habe
+1. Die erste MVP-Version der zweiten App: Die Kernfunktionen sind im Großen und Ganzen fertig, aber noch nicht stabil. Nächste Woche kann ich eine TestFlight-Version für interne Tests veröffentlichen.
+2. Im Großen und Ganzen habe ich es durchgehalten, jeden Tag etwas auf meinem WeChat-Kanal, auf Xiaohongshu und auf X.com zu veröffentlichen. Auf dem WeChat-Kanal hat ein Artikel über zweitausend Aufrufe und über hundertdreißig Shares bekommen: „Wie ich KI beim Schreiben als Hilfe nutze“.
+3. Zwei Freunden das zweite Produkt vorgeführt.
+4. Einem Freund beim Umzug geholfen.
+
+## Eindrücke
+1. Das Erste, was mich ratlos macht, ist die Spannung zwischen dem sogenannten Konzept und den tatsächlichen Bedürfnissen der Nutzer. Ich glaube, alle Entwickler und Designer haben eigentlich ihre eigenen ursprünglichsten Ideen, Konzepte oder Ziele. Aber die meisten Nutzer wollen meistens etwas, das schneller, besser, bequemer, billiger und sorgenfreier ist. Das ist die menschliche Natur. Ich frage mich: Wenn Zhang Xiaolong von „Zurückhaltung“ spricht, wie schafft er es, zwischen ständig wachsenden Nutzerwünschen, kommerziellem Druck und immer mehr Funktionen trotzdem die Ordnung und die langfristige Einheitlichkeit des Gesamterlebnisses des Produkts zu bewahren? Und wie hat Steve Jobs, als er auf Apples integriertem Ökosystem bestand, zwischen Offenheit, Freiheit und Gesamterlebnis abgewogen und dabei lange den Druck von offeneren Plattformen und der Konkurrenz am Markt ausgehalten? Was mich ratlos macht: Wann soll man an seinem sogenannten Konzept festhalten, und wann soll man die echten Bedürfnisse der Nutzer erkennen und das Produkt danach verbessern?
+2. Das zweite Produkt hat in seinem Bereich zwei wichtige Anwendungsszenarien, und die beiden hängen sehr eng zusammen. Wegen der technischen Grenzen der Branche kann es aber im Moment nur eines davon abdecken. Aus Sicht des Produktdesigns ist das natürlich schwer zu akzeptieren, weil sich das Gesamterlebnis so nicht zu einem geschlossenen Kreis schließt. Schon beim Entwerfen war mir dieses Problem bewusst. Aber nachdem ich das Produkt einem Freund vorgeführt hatte, merkte ich, dass das Problem noch ernster geworden war. Deshalb habe ich beim zweiten Produkt, obwohl es noch gar nicht online ist, schon ein starkes Gefühl der Unsicherheit, was seine Zukunft angeht. Das ist auch das Spannende am Gestalten und Erschaffen: Man stößt immer auf viele Einschränkungen, man muss immer in Ketten tanzen.
+3. Ich habe vor, das Buch „Mindset“ zu lesen. Vorher hatte ich in einem internen Lesekreis gehört, wie ein Freund von diesem Buch erzählte: Bei schwierigen Problemen führen unterschiedliche Denkweisen zu unterschiedlichen Reaktionen. Manche Menschen verlieren den Mut, wenn sie auf Probleme stoßen, aber andere, die eine wachstumsorientierte Denkweise haben, werden bei Problemen oder Herausforderungen sogar noch begeisterter und sehen darin eine Chance zu wachsen. Offensichtlich gehöre ich im Moment (oder sagen wir: in der Vergangenheit) eigentlich zur ersten Gruppe. Ich hoffe, dass ich durch dieses Buch einige meiner Denkweisen ändern kann.
+4. Ich finde, die Entscheidung, Indie-Entwickler zu werden, war richtig. Vielleicht habe ich Erfolg, vielleicht scheitere ich, aber eine Zeit lang aus dem Design selbst herauszukommen und meine Fähigkeiten umfassender auszubauen, das lohnt sich. Einerseits finde ich es herausfordernd, ich durchbreche meine Komfortzone; andererseits fange ich nach dem Ringen, der Quälerei und dem Widerwillen langsam an, diese Arbeitsweise ein bisschen interessant zu finden.
+5. Zum WeChat-Kanal. Ich schreibe diesen Kanal seit zehn Jahren und habe erst etwa 1500 Follower. Dass es so wenige sind, hat auch Gründe. Erstens sind die Inhalte eher persönliche Empfindungen. Meine Artikel halten meistens persönliche Empfindungen fest und haben nicht viel, was andere teilen wollen würden. Zweitens ist die Interaktion mit den Followern eher schwach. Wenn jemand eine Nachricht oder einen Kommentar hinterlässt, antworte ich selten oder nur sehr kurz, und ich habe keine tiefere Beziehung zu den Followern aufgebaut. Und dann fehlt mir noch das Bewusstsein fürs Marketing. Ich habe nie gezielt Marketing gemacht, zum Beispiel bei einem passenden Artikel von mir aus Freunde gebeten, ihn zu teilen. Das alles muss ich verbessern.
+6. Ich muss beten und es Gott anvertrauen. Meine Frau hat mir vorgeschlagen, für das, was ich gerade mache, zu beten, und ich habe sie noch im Scherz zurückgefragt, warum man dafür beten muss. Aber jetzt finde ich das sehr wichtig. Denn ich werde wirklich viel zu leicht stolz, sobald es ein bisschen vorangeht, und schreibe mir den Verdienst schnell selbst zu; und wenn ich auf Rückschläge stoße, bin ich wieder grenzenlos niedergeschlagen und mein Herz ist voller Sorgen. Schon zu meinem eigenen Nutzen muss ich es Gott im Gebet anvertrauen. Ich hoffe auch, dass ich in diesem Prozess den Höchsten verherrlichen kann.

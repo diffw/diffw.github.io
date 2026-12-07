@@ -1,0 +1,27 @@
+---
+title: "Pratique de l'entreprise individuelle & développeur indépendant qui ne connaît rien au développement - Week 6"
+date: 2026-05-08T10:05:00-06:00
+draft: false
+tags:
+  - OPC
+slug: one-person-company-non-developer-week-6
+source_hash: a4d4eb6735e923ac269edbaa56e875daaa676f7d68e5f47a136b922596042ecd
+translated_from: zh-cn
+review_status: needs-human-review
+---
+#
+Objectif de MRR : 1 000,00 $  Revenu de la semaine : 0 $
+
+Ce que j'ai fait cette semaine
+1. La première version MVP de la deuxième app : les fonctionnalités principales sont à peu près terminées, mais ce n'est pas encore stable. La semaine prochaine, je pourrai sortir une version de test interne sur TestFlight.
+2. J'ai à peu près tenu une publication par jour sur le compte WeChat officiel, Xiaohongshu et X.com. Sur le compte WeChat officiel, un article a dépassé les deux mille lectures et les cent trente partages : « Comment j'utilise l'IA pour m'aider à écrire ».
+3. J'ai fait une démo du deuxième produit à deux amis.
+4. J'ai aidé un ami à déménager.
+
+## Ressenti
+1. Première perplexité : la tension entre ce qu'on appelle la philosophie du produit et les besoins réels des utilisateurs. Je pense que tous les développeurs et les designers ont en fait leur propre philosophie, leurs concepts ou leurs aspirations de départ. Mais pour la plupart des utilisateurs, ce qu'ils veulent le plus souvent, c'est plus rapide, mieux, plus pratique, moins cher, sans prise de tête. C'est la nature humaine. Je me demande vraiment : quand Zhang Xiaolong parle de « retenue », comment fait-il pour maintenir, face à des besoins utilisateurs qui ne cessent de croître, à la pression commerciale et à l'expansion des fonctionnalités, le sens de l'ordre et la cohérence à long terme de l'expérience globale du produit ? Et quand Steve Jobs défendait l'écosystème intégré d'Apple, comment faisait-il ses arbitrages entre ouverture, liberté et expérience globale, tout en supportant longtemps la pression des plateformes plus ouvertes et de la concurrence du marché ? Ce qui me laisse perplexe : quand faut-il tenir à cette fameuse philosophie, et quand faut-il discerner les vrais besoins des utilisateurs et s'améliorer en conséquence ?
+2. Le deuxième produit a, dans ce domaine, deux cas d'usage importants, et ces deux cas sont très fortement liés. Mais à cause des limites techniques du secteur, il ne peut pour l'instant en couvrir qu'un seul. Du point de vue du design produit, c'est clairement difficile à accepter, parce qu'il n'arrive pas à boucler toute l'expérience. Au moment du design, j'avais déjà conscience de ce problème. Mais après avoir fait une démo du produit à un ami, j'ai constaté que le problème devenait plus grave. Donc, pour le deuxième produit, même s'il n'est pas encore lancé, j'ai déjà un fort sentiment d'incertitude sur son avenir. C'est aussi ce qu'il y a d'intéressant dans le design et la création : on se heurte toujours à beaucoup de contraintes, il faut toujours danser avec des chaînes aux pieds.
+3. J'ai l'intention de lire le livre « Grandir toute sa vie ». J'avais entendu un ami le présenter lors d'un club de lecture interne : face à un problème épineux, des façons de penser différentes mènent à des réactions différentes. Certains se découragent quand ils rencontrent un problème, mais d'autres, qui ont un état d'esprit de croissance, deviennent au contraire plus enthousiastes face à un problème ou à un défi, et le voient comme une occasion de grandir. Clairement, en ce moment (ou disons, jusqu'ici), je fais en fait partie des premiers. J'espère, en lisant ce livre, pouvoir changer certaines de mes façons de penser.
+4. Je pense que choisir le développement indépendant était le bon choix. Peut-être que je réussirai, peut-être que j'échouerai, mais pouvoir, pendant un temps, sortir du design lui-même pour développer mes capacités de façon plus globale, ça en vaut la peine. D'un côté, je trouve ça difficile, c'est sortir de ma zone de confort ; de l'autre, après la lutte, les tourments et les réticences, je commence aussi à trouver cette façon de travailler un peu intéressante.
+5. À propos du compte WeChat officiel. J'écris sur ce compte depuis dix ans, et j'ai à peine 1 500 abonnés, à peu près. Un nombre d'abonnés aussi bas, ça a ses raisons. D'abord, le contenu des articles penche vers le ressenti personnel. La plupart de mes articles notent des ressentis personnels, sans grande valeur qui donnerait envie aux autres de les partager. Ensuite, l'interaction avec les abonnés est faible. Quand quelqu'un laisse un message ou un commentaire, je réponds rarement, ou alors très brièvement, et je n'ai pas construit de relation d'échange plus profonde avec les abonnés. Et puis il y a le manque de réflexe de promotion. Je n'ai jamais fait de promotion délibérée, par exemple, quand un article s'y prête, demander de moi-même à des amis de m'aider à le partager. Tout ça est à améliorer.
+6. Besoin de prier et de tout confier. Ma femme m'a conseillé de prier pour ce que je fais en ce moment, et je lui ai même demandé, pour plaisanter, pourquoi il faudrait prier. Mais maintenant, je trouve ça très important. Parce que, moi, j'ai vraiment trop tendance à m'enorgueillir dès qu'il y a un petit progrès, à m'en attribuer le mérite ; et quand je rencontre des revers, je tombe infiniment bas, le cœur plein d'inquiétude. Pour mon propre bien, j'ai besoin de tout confier dans la prière. J'espère aussi, dans ce processus, pouvoir rendre gloire à Celui qui est le Très-Haut.
