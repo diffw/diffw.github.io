@@ -55,7 +55,7 @@ NEW_LANGUAGES = ("ko", "de", "fr")
 # listed in `disableLanguages`; stage 3 activates them by deleting that list and
 # setting this tuple to () (see the stage-3 patch). Tests on the committed config
 # assert whichever state this declares.
-COMMITTED_DISABLED_LANGUAGES = ("ko", "de", "fr")
+COMMITTED_DISABLED_LANGUAGES = ()
 # Test-only config override that enables every configured language (the stage-3
 # state), merged after hugo.yaml: `hugo --config hugo.yaml,<this file>`.
 ALL_LANGUAGES_CONFIG = ROOT / "tests" / "fixtures" / "hugo.all-languages.yaml"
@@ -1010,9 +1010,17 @@ class RenderedSiteTests(LanguageLinkAssertions, unittest.TestCase):
 
     def test_404_only_carries_new_language_data_for_published_languages(self) -> None:
         html = (self.output_dir / "404.html").read_text(encoding="utf-8")
-        new_languages_published = bool(set(NEW_LANGUAGES) - set(COMMITTED_DISABLED_LANGUAGES))
-        self.assertEqual("var notFoundLangs" in html, new_languages_published)
-        self.assertEqual("var otherLangHomes" in html, new_languages_published)
+        # Minification renames local JS variables. Check the localized payload
+        # and URL prefixes, which must survive in the actual deploy artifact.
+        scripts = "\n".join(re.findall(r"<script\b[^>]*>(.*?)</script>", html, re.S))
+        for lang in NEW_LANGUAGES:
+            published = lang not in COMMITTED_DISABLED_LANGUAGES
+            copy = I18N_FILES[lang].read_text(encoding="utf-8")
+            title = re.search(r"(?m)^not_found_title:\s*(.+)$", copy)
+            self.assertIsNotNone(title, lang)
+            self.assertEqual(title.group(1).strip().strip('"') in scripts, published, lang)
+            prefix = re.search(rf"[\"']/{lang}/[\"']", scripts) is not None
+            self.assertEqual(prefix, published, lang)
 
     def test_zh_and_en_sample_urls_still_render(self) -> None:
         missing = [path for path in ZH_EN_SAMPLE_PATHS if not output_file_for_path(self.output_dir, path).exists()]
