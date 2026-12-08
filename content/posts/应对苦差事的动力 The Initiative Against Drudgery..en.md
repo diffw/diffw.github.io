@@ -37,4 +37,4 @@ Lord, renew my perspective and mindset to see the ordinary and small things arou
 
 2. Thank God for guiding us in our first family devotions after the Spring Festival. Although short (a hymn, I shared my morning devotional, and each of us prayed in turn), it was moving and fruitful.
 
-3. Thank God for guiding Eather. She prayed that although she doesn’t want to listen to or obey her parents' teachings and suggestions, she asks the Lord to help her change.
+3. Thank God for guiding Elim. She prayed that although she doesn’t want to listen to or obey her parents' teachings and suggestions, she asks the Lord to help her change.

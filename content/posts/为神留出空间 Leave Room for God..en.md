@@ -22,5 +22,5 @@ Thank God for setting me apart from my mother's womb, and leading me back to His
 Grateful for:
 
 1. Thank God for the mutual care, understanding, and support between my wife Yanbing and me, especially when handling conflicts with the kids. When I'm upset with the kids, she's calm, gentle, and comforts me. It works the other way too. I believe it's God's leading and help. Thank God for marriage and family in Christ.
-2. Thank God for the sermon about "leaving everything to follow Jesus." YT's words were gentle, calm, sometimes even a bit monotonous, yet direct (Eather's comment) and powerful. Thank God for His word. And thank the preacher for the hard work;
+2. Thank God for the sermon about "leaving everything to follow Jesus." YT's words were gentle, calm, sometimes even a bit monotonous, yet direct (Elim's comment) and powerful. Thank God for His word. And thank the preacher for the hard work;
 3. Thank the Lord, we have set up a schedule and plan for the winter break;
